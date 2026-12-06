@@ -1,0 +1,493 @@
+/* rriimm.design — main page (Figma: Portfolio_Web / web) */
+
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --bar: #f5f5f5;
+  --rule: 0.75px solid var(--ink);
+
+  --font-title: "Edu AU VIC WA NT Pre", cursive;
+  --font-body: "Edu SA Beginner", cursive;
+  --font-tag: "Edu NSW ACT Foundation", cursive;
+  --font-kr: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --col-pad: 8px;        /* column inner gutter */
+  --label-w: 178px;      /* label column inside a caption row */
+  --info-label-w: 160px; /* label column in the profile (Hyerim Hong) */
+  --info-gap: 70px;      /* space between the end of a profile section and the next bar */
+  --label-size: 18px;    /* column titles and labels */
+  --head-gap: 16px;      /* space above and below a column title */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p { margin: 0; font-weight: 400; }
+
+a { color: inherit; text-decoration: underline; text-underline-position: from-font; }
+
+img { display: block; max-width: 100%; }
+
+.tabs, .foot { display: none; }   /* mobile only */
+.br-mobile { display: none; }     /* line breaks used on mobile only */
+
+/* ---------- Layout ---------- */
+
+.page {
+  display: grid;
+  /* column widths; --c1..--c3 are set by dragging the dividers (main.js) */
+  grid-template-columns:
+    minmax(0, var(--c1, 1fr))
+    minmax(0, var(--c2, 1fr))
+    minmax(0, var(--c3, 1fr));
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 1728px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* each column scrolls on its own */
+.col {
+  padding: 0 var(--col-pad) 40px;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;           /* Firefox */
+}
+
+.col::-webkit-scrollbar { display: none; }  /* Chrome, Safari */
+
+.col + .col { border-left: var(--rule); }
+
+/* ---------- Column resize handles ---------- */
+
+.resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 11px;
+  margin-left: -5px;               /* centered on the divider line */
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 1px;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.resizer:hover::after,
+.resizer:focus-visible::after,
+.resizer.is-dragging::after { opacity: 1; }
+
+.resizer:focus-visible { outline: none; }
+
+body.is-resizing { cursor: col-resize; user-select: none; }
+
+/* ---------- Column header ---------- */
+
+.col__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  display: flex;
+  align-items: center;             /* title and Kor / Eng share a vertical center */
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 calc(-1 * var(--col-pad));            /* white fills the full column width */
+  /* same space above the title as between the title and the rule below */
+  padding: var(--head-gap) calc(var(--col-pad) + 2px) var(--head-gap) calc(var(--col-pad) + 10px);
+}
+
+/* underline keeps its original inset */
+.col__head::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--col-pad) + 2px);
+  right: calc(var(--col-pad) + 2px);
+  bottom: 0;
+  border-bottom: var(--rule);
+}
+
+.col__title {
+  font-family: var(--font-title);
+  font-size: var(--label-size);    /* same as the labels */
+  line-height: 1;
+}
+
+.lang {
+  font-family: var(--font-title);
+  font-size: 12px;
+  line-height: 1;
+  white-space: pre;
+}
+
+/* ---------- Gray separator bar ---------- */
+
+.bar {
+  height: 20px;
+  background: var(--bar);
+}
+
+/* ---------- Column 1: profile rows ---------- */
+
+.info {
+  display: grid;
+  grid-template-columns: var(--info-label-w) minmax(0, 1fr);
+  align-items: start;
+  padding-top: 12px;
+  /* body already has 10px bottom padding, so the visible gap equals --info-gap */
+  padding-bottom: calc(var(--info-gap) - 10px);
+}
+
+.info--about { padding-top: 17px; }
+
+.info__label {
+  padding-left: 10px;
+  font-family: var(--font-title);
+  font-size: var(--label-size);
+  line-height: normal;
+}
+
+.info__body {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Language switch ----------
+   Default (no choice yet) = as designed: profile in English, project descriptions in Korean.
+   Kor / Eng switches info__body and caption__desc together. */
+.info__body[lang="ko"],
+.caption__desc[lang="en"] { display: none; }
+
+html.lang-ko .info__body[lang="ko"],
+html.lang-ko .caption__desc[lang="ko"],
+html.lang-en .info__body[lang="en"],
+html.lang-en .caption__desc[lang="en"] { display: grid; }
+
+html.lang-ko .info__body[lang="en"],
+html.lang-ko .caption__desc[lang="en"],
+html.lang-en .info__body[lang="ko"],
+html.lang-en .caption__desc[lang="ko"] { display: none; }
+
+html.lang-ko .info__body--about[lang="ko"],
+html.lang-ko .caption__desc[lang="ko"],
+html.lang-en .info__body--about[lang="en"],
+html.lang-en .caption__desc[lang="en"] { display: block; }
+
+/* Korean profile text: the handwriting font has no Hangul */
+.info__body[lang="ko"] {
+  font-family: var(--font-kr);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.lang__btn {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+html.lang-ko .lang__btn[data-set-lang="en"],
+html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
+
+/* education & career: each part always on its own line */
+.info__line { display: block; }
+
+/* About text and periods use the same type as the project descriptions */
+.info__body--about {
+  display: block;
+  padding: 14px 10px 10px;
+  font-family: var(--font-kr);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* long text (About + project descriptions), Korean and English */
+.info__body--about[lang],
+.caption__desc[lang] { line-height: 1.58; }
+
+.period {
+  font-family: var(--font-kr);
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Works / illustrations ---------- */
+
+.col--works .col__head + .work,
+.col--illustrations .col__head + .work { margin-top: 15px; }
+
+.work { margin-bottom: 40px; }
+
+.bar + .work { margin-top: 15px; }
+
+.work__media { overflow: hidden; }
+
+.work__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* illustrations kept at their own proportions; tall ones capped and centered */
+.work__media--natural img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 640px;
+  margin: 0 auto;
+}
+
+/* slider: several images of one work in a single frame */
+.slider {
+  position: relative;
+  aspect-ratio: 3 / 2;               /* replaced by the first image's ratio in main.js */
+}
+
+.slider .slider__img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.slider .slider__img.is-active { opacity: 1; }
+
+.slider__nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  z-index: 1;
+}
+
+.slider__nav--prev { left: 0;  cursor: w-resize; }
+.slider__nav--next { right: 0; cursor: e-resize; }
+
+.slider__nav:focus-visible { outline: 1px solid var(--ink); outline-offset: -1px; }
+
+/* "2 / 4" — appears next to the cursor while hovering a slider */
+.slider__count {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  transform: translate(14px, -50%);
+  padding: 2px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.slider:hover .slider__count,
+.slider:focus-within .slider__count { opacity: 1; }
+
+.work__media--plant    { aspect-ratio: 560 / 334; }
+
+/* October: portrait image shown rotated 90° in a landscape slot */
+.work__media--october {
+  position: relative;
+  width: calc(515 / 560 * 100%);
+  margin: 0 auto;
+  aspect-ratio: 515 / 227;
+}
+
+.work__media--october img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(227 / 515 * 100%);
+  height: calc(515 / 227 * 100%);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* ---------- Caption ---------- */
+
+.caption {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  align-items: start;
+  margin-top: 8px;
+}
+
+.caption__label {
+  padding: 8px 0 0 11px;
+  font-family: var(--font-tag);
+  font-size: var(--label-size);
+  line-height: 1.45;
+}
+
+.caption__body {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+}
+
+.caption__meta {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.caption__desc {
+  font-family: var(--font-kr);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+/* Project credits: role | name. Names with a Korean form follow Kor / Eng. */
+.credit {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-kr);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.credit > div { display: flex; }
+.credit dt { flex: none; white-space: pre; }
+.credit dt::after { content: " |  "; }   /* two spaces after the bar */
+.credit dd { flex: 1; min-width: 0; margin: 0; }
+
+.credit [lang="en"],
+html.lang-en .credit [lang="ko"] { display: none; }
+html.lang-en .credit [lang="en"] { display: inline; }
+
+/* ---------- Narrow screens: stack columns ---------- */
+
+@media (max-width: 1100px) {
+  :root { --label-w: 140px; --info-label-w: 140px; }
+
+  /* one column at a time, chosen from the tabs; normal page scrolling */
+  .page { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
+  .col { display: none; height: auto; overflow: visible; }
+  .col.is-active { display: block; }
+  .col + .col { border-left: 0; }
+
+  .col__head { display: none; }   /* the tabs replace the column titles */
+
+  .resizer { display: none; }
+
+  .br-mobile { display: inline; }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px 10px;
+    background: var(--paper);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tabs::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    border-bottom: var(--rule);
+  }
+
+  .tabs__btn {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #b3b3b3;
+    font-family: var(--font-title);
+    font-size: clamp(15px, 4.4vw, var(--label-size));
+    line-height: normal;
+    cursor: pointer;
+  }
+
+  .tabs__btn[aria-selected="true"] { color: var(--ink); }
+
+  /* Kor / Eng pinned to the bottom center of the screen */
+  .foot {
+    display: block;
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 3;
+    transform: translateX(-50%);
+    padding: 2px 4px;                /* white box hugs the text */
+    background: var(--paper);
+    text-align: center;
+    line-height: 0;
+  }
+
+  body { padding-bottom: 64px; }   /* keep the last content clear of the switch */
+
+  .foot__lang {
+    font-family: var(--font-title);
+    font-size: 12px;
+    line-height: 1;
+    white-space: pre;
+  }
+
+  @media (min-width: 600px) { .tabs { justify-content: flex-start; gap: 28px; } }
+
+
+}
+
+@media (max-width: 560px) {
+  .info, .caption { grid-template-columns: minmax(0, 1fr); }
+  .info__body, .caption__body { padding-left: 10px; }
+  .info__body--about { padding-top: 6px; }
+  .caption__label { padding-top: 0; }
+}
