@@ -50,17 +50,19 @@ tabs.forEach((tab) => {
   });
 });
 
-// Kor / Eng: switches only the profile text (info__body) and project descriptions (caption__desc).
-document.querySelectorAll('[data-set-lang]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const lang = btn.dataset.setLang;
-    const root = document.documentElement;
-    root.classList.remove('lang-ko', 'lang-en');
-    root.classList.add(`lang-${lang}`);
-    document.querySelectorAll('[data-set-lang]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
-    });
+// Kor / Eng: switches the profile text, project descriptions and credit names together.
+// The page starts in English (class="lang-en" on <html>).
+const setLang = (lang) => {
+  const root = document.documentElement;
+  root.classList.remove('lang-ko', 'lang-en');
+  root.classList.add(`lang-${lang}`);
+  document.querySelectorAll('[data-set-lang]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
   });
+};
+setLang(document.documentElement.classList.contains('lang-ko') ? 'ko' : 'en');
+document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
 });
 
 // Desktop: drag a column divider to resize the two columns beside it.

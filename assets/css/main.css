@@ -180,8 +180,8 @@ body.is-resizing { cursor: col-resize; user-select: none; }
 }
 
 /* ---------- Language switch ----------
-   Default (no choice yet) = as designed: profile in English, project descriptions in Korean.
-   Kor / Eng switches info__body and caption__desc together. */
+   <html> starts with class="lang-en"; Kor / Eng switches info__body, caption__desc
+   and credit names together. The rules below are only a fallback without that class. */
 .info__body[lang="ko"],
 .caption__desc[lang="en"] { display: none; }
 
@@ -486,8 +486,6 @@ html.lang-en .credit [lang="en"] { display: inline; }
 }
 
 @media (max-width: 560px) {
-  .info, .caption { grid-template-columns: minmax(0, 1fr); }
-  .info__body, .caption__body { padding-left: 10px; }
-  .info__body--about { padding-top: 6px; }
-  .caption__label { padding-top: 0; }
+  /* profile and captions keep two columns (label | body), bodies aligned at 40% */
+  .info, .caption { grid-template-columns: 40% minmax(0, 1fr); }
 }
