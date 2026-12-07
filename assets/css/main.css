@@ -11,12 +11,13 @@
   --font-tag: "Edu NSW ACT Foundation", cursive;
   --font-kr: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --col-pad: 8px;        /* column inner gutter */
+  --col-pad: 5px;        /* column inner gutter */
   --label-w: 178px;      /* label column inside a caption row */
   --info-label-w: 160px; /* label column in the profile (Hyerim Hong) */
   --info-gap: 50px;      /* space between the end of a profile section and the next bar */
   --label-size: 18px;    /* column titles and labels */
   --head-gap: 16px;      /* space above and below a column title */
+  --section-top: 5px;    /* space above every section / work (below the column title or a grey bar) */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -154,12 +155,11 @@ body.is-resizing { cursor: col-resize; user-select: none; }
   display: grid;
   grid-template-columns: var(--info-label-w) minmax(0, 1fr);
   align-items: start;
-  padding-top: 12px;
+  padding-top: var(--section-top);
   /* body already has 10px bottom padding, so the visible gap equals --info-gap */
   padding-bottom: calc(var(--info-gap) - 10px);
 }
 
-.info--about { padding-top: 10px; }
 
 .info__label {
   padding-left: 10px;
@@ -246,11 +246,11 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
 /* ---------- Works / illustrations ---------- */
 
 .col--works .col__head + .work,
-.col--illustrations .col__head + .work { margin-top: 15px; }
+.col--illustrations .col__head + .work { margin-top: var(--section-top); }
 
 .work { margin-bottom: 40px; }
 
-.bar + .work { margin-top: 15px; }
+.bar + .work { margin-top: var(--section-top); }
 
 .work__media { overflow: hidden; }
 
