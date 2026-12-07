@@ -51,8 +51,7 @@ img { display: block; max-width: 100%; }
   position: relative;
   height: 100vh;
   height: 100dvh;
-  max-width: 1728px;
-  margin: 0 auto;
+  width: 100%;                     /* always the full viewport: three columns, no side margins */
   overflow: hidden;
 }
 
@@ -381,6 +380,9 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
   letter-spacing: -0.02em;
   word-break: keep-all;
 }
+
+/* a phrase that wraps as a whole: lines break between .keep spans first */
+.keep { display: inline-block; }
 
 /* Project credits: role | name. Names with a Korean form follow Kor / Eng. */
 .credit {
