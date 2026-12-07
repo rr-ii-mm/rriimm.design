@@ -14,7 +14,7 @@
   --col-pad: 8px;        /* column inner gutter */
   --label-w: 178px;      /* label column inside a caption row */
   --info-label-w: 160px; /* label column in the profile (Hyerim Hong) */
-  --info-gap: 70px;      /* space between the end of a profile section and the next bar */
+  --info-gap: 50px;      /* space between the end of a profile section and the next bar */
   --label-size: 18px;    /* column titles and labels */
   --head-gap: 16px;      /* space above and below a column title */
 }
@@ -159,7 +159,7 @@ body.is-resizing { cursor: col-resize; user-select: none; }
   padding-bottom: calc(var(--info-gap) - 10px);
 }
 
-.info--about { padding-top: 17px; }
+.info--about { padding-top: 10px; }
 
 .info__label {
   padding-left: 10px;
@@ -174,7 +174,7 @@ body.is-resizing { cursor: col-resize; user-select: none; }
   padding: 10px;
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.48;
+  line-height: 1.5;
   letter-spacing: -0.02em;
 }
 
@@ -202,7 +202,7 @@ html.lang-en .caption__desc[lang="en"] { display: block; }
 /* Korean profile text: the handwriting font has no Hangul */
 .info__body[lang="ko"] {
   font-family: var(--font-kr);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   word-break: keep-all;
 }
@@ -228,7 +228,7 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
   display: block;
   padding: 14px 10px 10px;
   font-family: var(--font-kr);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
   word-break: keep-all;
 }
