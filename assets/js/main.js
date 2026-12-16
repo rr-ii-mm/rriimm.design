@@ -1,4 +1,54 @@
-// Image sliders: one frame per work; click the right half for the next image, left half for the previous.
+// Lightbox: shows one image large over the page; a click anywhere on it (or Esc) closes it.
+// Desktop only: on mobile (the tabbed layout, 1100px and below) images do not enlarge.
+const canZoom = window.matchMedia('(min-width: 1101px)');
+const lightbox = document.createElement('dialog');
+lightbox.className = 'lightbox';
+lightbox.setAttribute('aria-label', 'Enlarged image');
+const lightboxImg = document.createElement('img');
+lightboxImg.className = 'lightbox__img';
+lightbox.append(lightboxImg);
+document.body.append(lightbox);
+
+const openLightbox = (img) => {
+  if (!canZoom.matches) return;
+  lightboxImg.src = img.currentSrc || img.src;
+  lightboxImg.alt = img.alt;
+  // October is shown turned 90° on the page; keep it turned when enlarged
+  lightbox.classList.toggle('lightbox--rotated', !!img.closest('.work__media--october'));
+  lightbox.showModal();
+};
+lightbox.addEventListener('click', () => lightbox.close());
+lightbox.addEventListener('close', () => { lightboxImg.removeAttribute('src'); });
+
+// Single images (works without a slider): click to see them large (desktop only).
+const singles = [...document.querySelectorAll('.work__media:not([data-slider]) img')];
+const setZoomable = () => {
+  singles.forEach((img) => {
+    img.classList.toggle('is-zoomable', canZoom.matches);
+    if (canZoom.matches) {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+    } else {
+      img.removeAttribute('tabindex');
+      img.removeAttribute('role');
+    }
+  });
+  if (!canZoom.matches && lightbox.open) lightbox.close();
+};
+setZoomable();
+canZoom.addEventListener('change', setZoomable);
+
+singles.forEach((img) => {
+  img.addEventListener('click', () => openLightbox(img));
+  img.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    openLightbox(img);
+  });
+});
+
+// Image sliders: one frame per work; click the right third for the next image, the left third
+// for the previous one, and the middle to see the current image large.
 // Hovering the frame shows "current / total" next to the cursor.
 document.querySelectorAll('[data-slider]').forEach((slider) => {
   const imgs = [...slider.querySelectorAll('.slider__img')];
@@ -28,6 +78,13 @@ document.querySelectorAll('[data-slider]').forEach((slider) => {
 
   slider.querySelector('.slider__nav--next').addEventListener('click', () => show(index + 1));
   slider.querySelector('.slider__nav--prev').addEventListener('click', () => show(index - 1));
+
+  const zoom = document.createElement('button');
+  zoom.className = 'slider__zoom';
+  zoom.type = 'button';
+  zoom.setAttribute('aria-label', 'Enlarge image');
+  zoom.addEventListener('click', () => openLightbox(imgs[index]));
+  slider.querySelector('.slider__nav--next').before(zoom);
 
   // counter follows the pointer
   slider.addEventListener('pointermove', (e) => {
