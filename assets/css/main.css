@@ -302,7 +302,7 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
   position: absolute;
   top: 0;
   bottom: 0;
-  width: calc(100% / 3);
+  width: 50%;
   margin: 0;
   padding: 0;
   border: 0;
@@ -313,8 +313,10 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
 .slider__nav--prev { left: 0;  cursor: w-resize; }
 .slider__nav--next { right: 0; cursor: e-resize; }
 
-/* middle third: opens the current image in the lightbox */
+/* middle third: opens the current image in the lightbox.
+   Only while enlarging is on (html.zoom-on, set in main.js); otherwise two halves. */
 .slider__zoom {
+  display: none;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -327,6 +329,9 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
   z-index: 1;
   cursor: zoom-in;
 }
+
+.zoom-on .slider__nav { width: calc(100% / 3); }
+.zoom-on .slider__zoom { display: block; }
 
 .slider__nav:focus-visible,
 .slider__zoom:focus-visible { outline: 1px solid var(--ink); outline-offset: -1px; }
@@ -455,6 +460,7 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
 .credit {
   display: grid;
   margin: 0;
+  color: rgba(0, 0, 0, 0.7);   /* 70% of the text colour */
   font-family: var(--font-kr);
   font-size: 10px;
   line-height: 1.5;
@@ -484,10 +490,6 @@ html.lang-en .credit [lang="en"] { display: inline; }
   .col__head { display: none; }   /* the tabs replace the column titles */
 
   .resizer { display: none; }
-
-  /* no enlarging on mobile: sliders go back to two halves (previous | next) */
-  .slider__zoom { display: none; }
-  .slider__nav { width: 50%; }
 
   .br-mobile { display: inline; }
 

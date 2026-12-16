@@ -1,6 +1,9 @@
 // Lightbox: shows one image large over the page; a click anywhere on it (or Esc) closes it.
-// Desktop only: on mobile (the tabbed layout, 1100px and below) images do not enlarge.
-const canZoom = window.matchMedia('(min-width: 1101px)');
+// ZOOM_ENABLED turns enlarging on or off. When on, it works on desktop only:
+// on mobile (the tabbed layout, 1100px and below) images never enlarge.
+const ZOOM_ENABLED = false;
+const desktop = window.matchMedia('(min-width: 1101px)');
+const canZoom = { get matches() { return ZOOM_ENABLED && desktop.matches; } };
 const lightbox = document.createElement('dialog');
 lightbox.className = 'lightbox';
 lightbox.setAttribute('aria-label', 'Enlarged image');
@@ -23,6 +26,7 @@ lightbox.addEventListener('close', () => { lightboxImg.removeAttribute('src'); }
 // Single images (works without a slider): click to see them large (desktop only).
 const singles = [...document.querySelectorAll('.work__media:not([data-slider]) img')];
 const setZoomable = () => {
+  document.documentElement.classList.toggle('zoom-on', canZoom.matches);
   singles.forEach((img) => {
     img.classList.toggle('is-zoomable', canZoom.matches);
     if (canZoom.matches) {
@@ -36,7 +40,7 @@ const setZoomable = () => {
   if (!canZoom.matches && lightbox.open) lightbox.close();
 };
 setZoomable();
-canZoom.addEventListener('change', setZoomable);
+desktop.addEventListener('change', setZoomable);
 
 singles.forEach((img) => {
   img.addEventListener('click', () => openLightbox(img));
