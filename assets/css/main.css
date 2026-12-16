@@ -220,7 +220,7 @@ html.lang-en .caption__desc[lang="en"] { display: block; }
 html.lang-ko .lang__btn[data-set-lang="en"],
 html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
 
-/* education & career: each part always on its own line */
+/* education, career & exhibition: each part always on its own line */
 .info__line { display: block; }
 
 /* About text and periods use the same type as the project descriptions */
@@ -237,16 +237,18 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
 .info__body--about[lang],
 .caption__desc[lang] { line-height: 1.58; }
 
-/* Education & Career body: same type as the About text, in both languages */
+/* Education, Career & Exhibition body: same type as the About text, in both languages */
 .info--education .info__body,
-.info--career .info__body {
+.info--career .info__body,
+.info--exhibition .info__body {
   font-family: var(--font-kr);
   font-size: 13px;
   line-height: 1.58;
   word-break: keep-all;
 }
 .info--education .period,
-.info--career .period { font-size: inherit; }
+.info--career .period,
+.info--exhibition .period { font-size: inherit; }
 
 .period {
   font-family: var(--font-kr);
