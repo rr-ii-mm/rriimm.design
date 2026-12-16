@@ -15,8 +15,8 @@
   --label-w: 178px;      /* label column inside a caption row */
   --info-label-w: 160px; /* label column in the profile (Hyerim Hong) */
   --info-gap: 50px;      /* space between the end of a profile section and the next bar */
-  --label-size: 18px;    /* column titles and labels */
-  --head-gap: 16px;      /* space above and below a column title */
+  --label-size: 15px;    /* column titles and labels */
+  --head-gap: 12px;      /* space above and below a column title */
   --section-top: 5px;    /* space above every section / work (below the column title or a grey bar) */
 }
 
@@ -236,6 +236,17 @@ html.lang-en .lang__btn[data-set-lang="ko"] { color: #b3b3b3; }
 /* long text (About + project descriptions), Korean and English */
 .info__body--about[lang],
 .caption__desc[lang] { line-height: 1.58; }
+
+/* Education & Career body: same type as the About text, in both languages */
+.info--education .info__body,
+.info--career .info__body {
+  font-family: var(--font-kr);
+  font-size: 13px;
+  line-height: 1.58;
+  word-break: keep-all;
+}
+.info--education .period,
+.info--career .period { font-size: inherit; }
 
 .period {
   font-family: var(--font-kr);
